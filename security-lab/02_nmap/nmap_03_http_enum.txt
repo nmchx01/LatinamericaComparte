@@ -1,0 +1,86 @@
+# Nmap 7.99 scan initiated Tue May 19 22:48:59 2026 as: "C:\\Program Files (x86)\\Nmap\\nmap.exe" -sV --script http-headers,http-methods,http-enum,http-security-headers,http-cors -p 3000,4000,8000 -oN nmap_03_http_enum.txt 127.0.0.1
+Nmap scan report for localhost (127.0.0.1)
+Host is up (0.0010s latency).
+
+Bug in http-security-headers: no string output.
+Bug in http-security-headers: no string output.
+PORT     STATE SERVICE VERSION
+3000/tcp open  ppp?
+| fingerprint-strings: 
+|   DNSStatusRequestTCP, DNSVersionBindReqTCP, Help, NCP, RPCCheck: 
+|     HTTP/1.1 400 Bad Request
+|     Connection: close
+|   GetRequest: 
+|     HTTP/1.1 200 OK
+|     Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+|     link: </_next/static/media/47fe1b7cd6e6ed85-s.p.0~mcdl10zdfb3.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/media/4b766aa38fdaaae3-s.p.0cbnlo4n.czwi.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/media/a218039a3287bcfd-s.p.17-1enzs_j91b.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/media/c875c6f5d3e977ac-s.p.0g_ng0t~d_b9n.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/media/e2334d715941921e-s.p.12skym0rqknxy.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2"
+|     Cache-Control: no-cache, must-revalidate
+|     X-Powered-By: Next.js
+|     Content-Type: text/html; charset=utf-8
+|     Date: Wed, 20 May 2026 03:49:11 GMT
+|     Connection: clos
+|   HTTPOptions, RTSPRequest: 
+|     HTTP/1.1 400 Bad Request
+|     vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+|     Date: Wed, 20 May 2026 03:49:11 GMT
+|_    Connection: close
+4000/tcp open  http    Node.js Express framework
+|_http-cors: HEAD GET POST PUT DELETE PATCH
+| http-headers: 
+|   X-Powered-By: Express
+|   Access-Control-Allow-Origin: *
+|   Content-Type: application/json; charset=utf-8
+|   Content-Length: 57
+|   ETag: W/"39-Xv0uaEZDpx+yQjCTdz25gPzokLA"
+|   Date: Wed, 20 May 2026 03:49:11 GMT
+|   Connection: close
+|   
+|_  (Request type: HEAD)
+| http-methods: 
+|_  Supported Methods: GET HEAD POST OPTIONS
+8000/tcp open  http    Uvicorn
+|_http-server-header: uvicorn
+| http-headers: 
+|   date: Wed, 20 May 2026 03:49:11 GMT
+|   server: uvicorn
+|   content-length: 22
+|   content-type: application/json
+|   connection: close
+|   
+|_  (Request type: GET)
+| http-methods: 
+|_  Supported Methods: GET HEAD POST OPTIONS
+1 service unrecognized despite returning data. If you know the service/version, please submit the following fingerprint at https://nmap.org/cgi-bin/submit.cgi?new-service :
+SF-Port3000-TCP:V=7.99%I=7%D=5/19%Time=6A0D2F37%P=i686-pc-windows-windows%
+SF:r(GetRequest,163DD,"HTTP/1\.1\x20200\x20OK\r\nVary:\x20rsc,\x20next-rou
+SF:ter-state-tree,\x20next-router-prefetch,\x20next-router-segment-prefetc
+SF:h,\x20Accept-Encoding\r\nlink:\x20</_next/static/media/47fe1b7cd6e6ed85
+SF:-s\.p\.0~mcdl10zdfb3\.woff2>;\x20rel=preload;\x20as=\"font\";\x20crosso
+SF:rigin=\"\";\x20type=\"font/woff2\",\x20</_next/static/media/4b766aa38fd
+SF:aaae3-s\.p\.0cbnlo4n\.czwi\.woff2>;\x20rel=preload;\x20as=\"font\";\x20
+SF:crossorigin=\"\";\x20type=\"font/woff2\",\x20</_next/static/media/a2180
+SF:39a3287bcfd-s\.p\.17-1enzs_j91b\.woff2>;\x20rel=preload;\x20as=\"font\"
+SF:;\x20crossorigin=\"\";\x20type=\"font/woff2\",\x20</_next/static/media/
+SF:c875c6f5d3e977ac-s\.p\.0g_ng0t~d_b9n\.woff2>;\x20rel=preload;\x20as=\"f
+SF:ont\";\x20crossorigin=\"\";\x20type=\"font/woff2\",\x20</_next/static/m
+SF:edia/e2334d715941921e-s\.p\.12skym0rqknxy\.woff2>;\x20rel=preload;\x20a
+SF:s=\"font\";\x20crossorigin=\"\";\x20type=\"font/woff2\"\r\nCache-Contro
+SF:l:\x20no-cache,\x20must-revalidate\r\nX-Powered-By:\x20Next\.js\r\nCont
+SF:ent-Type:\x20text/html;\x20charset=utf-8\r\nDate:\x20Wed,\x2020\x20May\
+SF:x202026\x2003:49:11\x20GMT\r\nConnection:\x20clos")%r(Help,2F,"HTTP/1\.
+SF:1\x20400\x20Bad\x20Request\r\nConnection:\x20close\r\n\r\n")%r(NCP,2F,"
+SF:HTTP/1\.1\x20400\x20Bad\x20Request\r\nConnection:\x20close\r\n\r\n")%r(
+SF:HTTPOptions,AB,"HTTP/1\.1\x20400\x20Bad\x20Request\r\nvary:\x20rsc,\x20
+SF:next-router-state-tree,\x20next-router-prefetch,\x20next-router-segment
+SF:-prefetch\r\nDate:\x20Wed,\x2020\x20May\x202026\x2003:49:11\x20GMT\r\nC
+SF:onnection:\x20close\r\n\r\n")%r(RTSPRequest,AB,"HTTP/1\.1\x20400\x20Bad
+SF:\x20Request\r\nvary:\x20rsc,\x20next-router-state-tree,\x20next-router-
+SF:prefetch,\x20next-router-segment-prefetch\r\nDate:\x20Wed,\x2020\x20May
+SF:\x202026\x2003:49:11\x20GMT\r\nConnection:\x20close\r\n\r\n")%r(RPCChec
+SF:k,2F,"HTTP/1\.1\x20400\x20Bad\x20Request\r\nConnection:\x20close\r\n\r\
+SF:n")%r(DNSVersionBindReqTCP,2F,"HTTP/1\.1\x20400\x20Bad\x20Request\r\nCo
+SF:nnection:\x20close\r\n\r\n")%r(DNSStatusRequestTCP,2F,"HTTP/1\.1\x20400
+SF:\x20Bad\x20Request\r\nConnection:\x20close\r\n\r\n");
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Tue May 19 22:49:19 2026 -- 1 IP address (1 host up) scanned in 20.29 seconds

@@ -1,0 +1,56 @@
+﻿# ─── Dependencies ───
+node_modules/
+.pnp
+.pnp.js
+
+# ─── Python ───
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.Python
+
+# ─── Next.js ───
+.next/
+out/
+
+# ─── Env files (nunca al repo) ───
+.env
+.env.*
+.env.local
+.env.*.local
+!.env.example
+!.env.*.example
+
+# ─── Secrets & certificates ───
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+secrets/
+.secrets/
+
+# ─── Build outputs ───
+dist/
+build/
+
+# ─── FAISS indexes (pesados, no van al repo) ───
+services/rag/indexes/
+
+# ─── OS ───
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── IDE ───
+.claude/
+.vscode/settings.json
+.idea/
+
+# ─── Logs ───
+*.log
+npm-debug.log*
+
+.git-backup/

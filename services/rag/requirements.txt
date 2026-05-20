@@ -1,0 +1,11 @@
+torch>=2.0.0
+transformers>=4.37.0
+sentence-transformers
+faiss-cpu
+fastapi
+uvicorn[standard]
+pydantic
+python-dotenv
+numpy
+python-docx
+pypdf

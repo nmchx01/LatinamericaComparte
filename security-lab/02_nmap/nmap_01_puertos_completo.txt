@@ -1,0 +1,57 @@
+# Nmap 7.99 scan initiated Tue May 19 22:46:54 2026 as: "C:\\Program Files (x86)\\Nmap\\nmap.exe" -p- -T4 -oN nmap_01_puertos_completo.txt 127.0.0.1
+Nmap scan report for localhost (127.0.0.1)
+Host is up (0.00013s latency).
+Not shown: 65485 closed tcp ports (reset)
+PORT      STATE    SERVICE
+135/tcp   open     msrpc
+137/tcp   filtered netbios-ns
+445/tcp   open     microsoft-ds
+1042/tcp  open     afrog
+1043/tcp  open     boinc
+3000/tcp  open     ppp
+4000/tcp  open     remoteanything
+5037/tcp  open     unknown
+5040/tcp  open     unknown
+5432/tcp  open     postgresql
+5939/tcp  open     unknown
+7680/tcp  open     pando-pub
+7778/tcp  open     interwise
+8000/tcp  open     http-alt
+8578/tcp  open     unknown
+9012/tcp  open     unknown
+9013/tcp  open     unknown
+11001/tcp open     metasys
+12177/tcp open     unknown
+13030/tcp open     unknown
+13031/tcp open     unknown
+13032/tcp open     unknown
+22112/tcp open     unknown
+24563/tcp open     unknown
+24830/tcp open     unknown
+27036/tcp open     unknown
+27060/tcp open     unknown
+27339/tcp open     unknown
+49664/tcp open     unknown
+49665/tcp open     unknown
+49668/tcp open     unknown
+49669/tcp open     unknown
+49672/tcp open     unknown
+49678/tcp open     unknown
+49680/tcp open     unknown
+49681/tcp open     unknown
+49692/tcp open     unknown
+49696/tcp open     unknown
+49697/tcp open     unknown
+49698/tcp open     unknown
+49701/tcp open     unknown
+49704/tcp open     unknown
+49714/tcp open     unknown
+50100/tcp open     unknown
+50923/tcp open     unknown
+51100/tcp open     unknown
+52367/tcp open     unknown
+59055/tcp open     unknown
+59057/tcp open     unknown
+61210/tcp open     unknown
+
+# Nmap done at Tue May 19 22:46:57 2026 -- 1 IP address (1 host up) scanned in 3.21 seconds
