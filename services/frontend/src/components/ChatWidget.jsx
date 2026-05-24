@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import dynamic from "next/dynamic";
 import { chat } from "@/services/ragClient";
+import { XIcon, SendIcon } from "@/components/icons";
 
 // Cargado solo en cliente — dotLottie usa WebAssembly
 const DotLottieReact = dynamic(
@@ -42,10 +43,24 @@ export default function ChatWidget() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const bottomRef = useRef(null);
+  const inputRef = useRef(null);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, open]);
+
+  useEffect(() => {
+    if (open) {
+      setTimeout(() => inputRef.current?.focus(), 100);
+    }
+  }, [open]);
+
+  // Refocus after the bot responds (loading goes true → false while chat is open)
+  useEffect(() => {
+    if (!loading && open) {
+      inputRef.current?.focus();
+    }
+  }, [loading]);
 
   const sendMessage = async () => {
     const query = input.trim();
@@ -105,10 +120,10 @@ export default function ChatWidget() {
 
             <button
               onClick={() => setOpen(false)}
-              className="text-white/60 hover:text-white transition text-xl leading-none"
+              className="text-white/60 hover:text-white transition"
               aria-label="Cerrar"
             >
-              ✕
+              <XIcon size={18} />
             </button>
           </div>
 
@@ -173,6 +188,7 @@ export default function ChatWidget() {
             style={{ borderTop: "1px solid #e9d5f5" }}
           >
             <input
+              ref={inputRef}
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
@@ -191,14 +207,19 @@ export default function ChatWidget() {
               }}
               aria-label="Enviar"
             >
-              ➤
+              <SendIcon size={16} />
             </button>
           </div>
 
           {/* Footer */}
-          <p className="text-center text-gray-400 pb-2 text-[10px]">
-            Latinoamérica Comparte · Red de impacto social
-          </p>
+          <div className="text-center pb-2 px-3">
+            <p className="text-gray-400 text-[10px]">
+              Latinoamérica Comparte · Red de impacto social
+            </p>
+            <p className="text-gray-400 text-[10px] mt-0.5">
+              Alma es una IA y puede cometer errores. Verifica la información importante.
+            </p>
+          </div>
         </div>
       )}
 
@@ -217,26 +238,51 @@ export default function ChatWidget() {
           }}
           aria-label="Cerrar Alma"
         >
-          <span style={{ color: BRAND, fontWeight: 700, fontSize: 18 }}>✕</span>
+          <span style={{ color: BRAND }}><XIcon size={18} /></span>
         </button>
       ) : (
-        /* Mascota flotando — sin círculo de fondo */
-        <button
-          onClick={() => setOpen(true)}
-          className="transition-all duration-200 hover:scale-110"
-          style={{
-            width: 150,
-            height: 150,
-            background: "none",
-            border: "none",
-            padding: 0,
-            cursor: "pointer",
-            filter: "drop-shadow(0 4px 20px rgba(121,13,127,0.45))",
-          }}
-          aria-label="Hablar con Alma"
-        >
-          <AlmaLottie size={150} />
-        </button>
+        /* Mascota flotando con CTA imagen en cuadrante superior-izquierdo */
+        <div className="relative" style={{ width: 150, height: 150 }}>
+          <style>{`
+            @keyframes floatCta {
+              0%, 100% { transform: translateY(0px) rotate(0deg); }
+              50% { transform: translateY(-10px) rotate(1deg); }
+            }
+            .alma-cta-float { animation: floatCta 3s ease-in-out infinite; }
+          `}</style>
+
+          {/* Imagen CTA — flotando en esquina superior izquierda */}
+          <img
+            src="/img/habla-con-alma.png"
+            alt="¡Habla con Alma!!!"
+            className="alma-cta-float"
+            style={{
+              position: "absolute",
+              right: "30px",
+              top: "-50px",
+              width: "280px",
+              pointerEvents: "none",
+              userSelect: "none",
+            }}
+          />
+
+          <button
+            onClick={() => setOpen(true)}
+            className="transition-all duration-200 hover:scale-110"
+            style={{
+              width: 150,
+              height: 150,
+              background: "none",
+              border: "none",
+              padding: 0,
+              cursor: "pointer",
+              filter: "drop-shadow(0 4px 20px rgba(121,13,127,0.45))",
+            }}
+            aria-label="Hablar con Alma"
+          >
+            <AlmaLottie size={150} />
+          </button>
+        </div>
       )}
     </div>
   );

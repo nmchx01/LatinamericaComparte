@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { FlagColombia, FlagEcuador, FlagChile, FlagArgentina, GlobeIcon, ArrowRightIcon } from "@/components/icons";
 
 const paises = [
   {
@@ -11,7 +12,7 @@ const paises = [
     grande: true,
     color: "#790d7f",
     titulo: "Latinoamérica Comparte",
-    bandera: "🌎",
+    bandera: <GlobeIcon size={26} />,
     descripcion: [
       "En Latinoamérica Comparte creemos que transformar personas es transformar empresas.",
       "Nacimos de una historia real de pérdida, fe y propósito.",
@@ -31,7 +32,7 @@ const paises = [
     src: "/img/colombia-comparte.png",
     alt: "Colombia Comparte",
     color: "#790d7f",
-    bandera: "🇨🇴",
+    bandera: <FlagColombia size={32} />,
     titulo: "Colombia Comparte",
     descripcion: [
       "Colombia Comparte nació de una historia real de pérdida, fe y reconstrucción.",
@@ -52,7 +53,7 @@ const paises = [
     src: "/img/Ecuador Comparte.png",
     alt: "Ecuador Comparte",
     color: "#003DA5",
-    bandera: "🇪🇨",
+    bandera: <FlagEcuador size={32} />,
     titulo: "Ecuador Comparte",
     descripcion: [
       "Ecuador Comparte nació del mismo espíritu que transformó Colombia: la convicción de que cuando una persona se levanta, su comunidad avanza.",
@@ -73,7 +74,7 @@ const paises = [
     src: "/img/Chile Comparte.png",
     alt: "Chile Comparte",
     color: "#D52B1E",
-    bandera: "🇨🇱",
+    bandera: <FlagChile size={32} />,
     titulo: "Chile Comparte",
     descripcion: [
       "Chile Comparte nació del mismo espíritu que transformó Colombia: la convicción de que cuando una persona se levanta, su comunidad avanza.",
@@ -94,7 +95,7 @@ const paises = [
     src: "/img/Argentina Comparte.png",
     alt: "Argentina Comparte",
     color: "#4a90d9",
-    bandera: "🇦🇷",
+    bandera: <FlagArgentina size={32} />,
     titulo: "Argentina Comparte",
     descripcion: [
       "Argentina Comparte nació del mismo espíritu que transformó Colombia: la convicción de que cuando una persona se levanta, su comunidad avanza.",
@@ -151,7 +152,7 @@ export default function QuienesSomos() {
             {/* CONTENIDO */}
             <div className="flex-1">
               <div className="flex items-center gap-2 mb-4">
-                <span className="text-2xl">
+                <span className="flex items-center" style={{ color: seleccionado.color }}>
                   {seleccionado.bandera}
                 </span>
 
@@ -200,7 +201,7 @@ export default function QuienesSomos() {
                     className="inline-block text-white text-sm font-bold px-6 py-3 rounded-full transition-all hover:brightness-110 shadow"
                     style={{ backgroundColor: seleccionado.color }}
                   >
-                    Conoce {seleccionado.titulo} →
+                    <span className="flex items-center gap-2">Conoce {seleccionado.titulo} <ArrowRightIcon size={14} /></span>
                   </a>
                 </div>
               )}

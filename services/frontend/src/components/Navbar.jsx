@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { XIcon, MenuIcon } from "@/components/icons";
 
 import Link from "next/link";
 import Image from "next/image";
@@ -20,8 +21,11 @@ const links = [
 export default function Navbar() {
 
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   const { user, logout } = useAuth();
+
+  useEffect(() => setMounted(true), []);
 
   return (
     <nav
@@ -57,7 +61,7 @@ export default function Navbar() {
           ))}
 
           {/* SIN LOGIN */}
-          {!user && (
+          {mounted && !user && (
             <>
               <Link
                 href="/login"
@@ -76,7 +80,7 @@ export default function Navbar() {
           )}
 
           {/* CON LOGIN */}
-          {user && (
+          {mounted && user && (
             <div className="flex items-center gap-4">
 
               <span className="text-white text-sm font-semibold">
@@ -105,11 +109,11 @@ export default function Navbar() {
         {/* Botón móvil */}
         <button
           type="button"
-          className="md:hidden text-white text-2xl"
+          className="md:hidden text-white"
           onClick={() => setOpen(!open)}
-          aria-label="Abrir menú"
+          aria-label={open ? "Cerrar menú" : "Abrir menú"}
         >
-          {open ? "✕" : "☰"}
+          {open ? <XIcon size={24} /> : <MenuIcon size={24} />}
         </button>
 
       </div>
@@ -133,7 +137,7 @@ export default function Navbar() {
           ))}
 
           {/* MOBILE SIN LOGIN */}
-          {!user && (
+          {mounted && !user && (
             <>
               <Link
                 href="/login"
@@ -152,7 +156,7 @@ export default function Navbar() {
           )}
 
           {/* MOBILE CON LOGIN */}
-          {user && (
+          {mounted && user && (
             <>
               <span className="text-white text-sm font-semibold">
                 Hola, {user.nombre}

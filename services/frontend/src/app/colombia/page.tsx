@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import ChatWidget from "@/components/ChatWidget";
+import { XIcon, MenuIcon, ChevronRightIcon, PhoneIcon, MailIcon } from "@/components/icons";
 
 /* ─── CONTADOR ANIMADO ─── */
 function useCountUp(target: number, duration: number, active: boolean) {
@@ -71,8 +71,8 @@ function NavbarColombia() {
             Donaciones
           </a>
         </div>
-        <button className="md:hidden text-2xl text-gray-700" onClick={() => setOpen(!open)}>
-          {open ? "✕" : "☰"}
+        <button className="md:hidden text-gray-700" onClick={() => setOpen(!open)} aria-label={open ? "Cerrar menú" : "Abrir menú"}>
+          {open ? <XIcon size={24} /> : <MenuIcon size={24} />}
         </button>
       </div>
       {open && (
@@ -93,13 +93,13 @@ const slides = [
     titulo: "Creamos oportunidades reales",
     subtitulo: "para que personas y familias vuelvan a ser productivas.",
     badge: "EDIFICA — El programa de emprendimiento que transforma sueños en negocios sostenibles",
-    cta: { label: "👉 Quiero emprender", href: "https://colombiacomparte.com/programa-edifica/" },
+    cta: { label: "Quiero emprender", href: "https://colombiacomparte.com/programa-edifica/" },
   },
   {
     titulo: "Bienestar dentro y fuera de la empresa",
     subtitulo: "Acompañamos a las organizaciones fortaleciendo cultura, liderazgo y productividad humana.",
     badge: "",
-    cta: { label: "👉 Quiero más información", href: "mailto:Eduardodelcastillo@colombiacomparte.com" },
+    cta: { label: "Quiero más información", href: "mailto:Eduardodelcastillo@colombiacomparte.com" },
   },
   {
     titulo: "Más que ayuda,",
@@ -130,9 +130,9 @@ function HeroColombia() {
         <p className="text-lg md:text-xl text-white/90 mb-10 max-w-2xl mx-auto">{s.subtitulo}</p>
         <div className="flex gap-4 justify-center flex-wrap">
           <a href={s.cta.href}
-            className="bg-white font-bold px-8 py-3 rounded-full hover:bg-purple-100 transition-all duration-200"
+            className="flex items-center gap-2 bg-white font-bold px-8 py-3 rounded-full hover:bg-purple-100 transition-all duration-200"
             style={{ color: "#790d7f" }}>
-            {s.cta.label}
+            <ChevronRightIcon size={16} />{s.cta.label}
           </a>
           <Link href="/"
             className="border-2 border-white text-white font-bold px-8 py-3 rounded-full hover:bg-white/10 transition-all duration-200">
@@ -430,9 +430,9 @@ export default function ColombiaPage() {
           <div>
             <h3 className="font-bold text-lg mb-4" style={{ color: "#c084fc" }}>Contáctanos</h3>
             <ul className="flex flex-col gap-2 text-gray-400 text-sm">
-              <li>📞 (+57) 321 230 2138</li>
-              <li>📞 (+57) 316 467 3087</li>
-              <li>✉️ comunicaciones@colombiacomparte.com</li>
+              <li className="flex items-center gap-2"><PhoneIcon size={14} /> (+57) 321 230 2138</li>
+              <li className="flex items-center gap-2"><PhoneIcon size={14} /> (+57) 316 467 3087</li>
+              <li className="flex items-center gap-2"><MailIcon size={14} /> comunicaciones@colombiacomparte.com</li>
             </ul>
             <div className="flex flex-wrap gap-3 mt-6">
               {[
@@ -452,7 +452,6 @@ export default function ColombiaPage() {
         </div>
       </footer>
 
-      <ChatWidget />
     </main>
   );
 }

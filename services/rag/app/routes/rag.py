@@ -34,7 +34,7 @@ def chat(payload: ChatRequest):
 
     resultados = []
     for score, idx in zip(scores[0], indices[0]):
-        if idx == -1 or float(score) < 0.25:
+        if idx == -1 or float(score) < 0.15:
             continue
         resultados.append(chunks[int(idx)])
 

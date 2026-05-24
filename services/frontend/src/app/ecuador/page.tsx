@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import ChatWidget from "@/components/ChatWidget";
+import { XIcon, MenuIcon, ChevronRightIcon } from "@/components/icons";
 
 /* ── PALETA ECUADOR: morado de Latinoamérica Comparte ── */
 const COLOR = "#790d7f";
@@ -73,8 +73,8 @@ function NavbarEcuador() {
             ← Latinoamérica
           </Link>
         </div>
-        <button className="md:hidden text-2xl text-gray-700" onClick={() => setOpen(!open)}>
-          {open ? "✕" : "☰"}
+        <button className="md:hidden text-gray-700" onClick={() => setOpen(!open)} aria-label={open ? "Cerrar menú" : "Abrir menú"}>
+          {open ? <XIcon size={24} /> : <MenuIcon size={24} />}
         </button>
       </div>
       {open && (
@@ -96,13 +96,13 @@ const slides = [
     titulo: "Creamos oportunidades reales",
     subtitulo: "para que personas y familias en Ecuador vuelvan a ser productivas.",
     badge: "EDIFICA — El programa de emprendimiento que transforma sueños en negocios sostenibles",
-    cta: { label: "👉 Quiero emprender", href: "#mision" },
+    cta: { label: "Quiero emprender", href: "#mision" },
   },
   {
     titulo: "Bienestar dentro y fuera de la empresa",
     subtitulo: "Acompañamos a las organizaciones ecuatorianas fortaleciendo cultura, liderazgo y productividad humana.",
     badge: "",
-    cta: { label: "👉 Quiero más información", href: "#contacto" },
+    cta: { label: "Quiero más información", href: "#contacto" },
   },
   {
     titulo: "Más que ayuda,",
@@ -133,9 +133,9 @@ function HeroEcuador() {
         <p className="text-lg md:text-xl text-white/90 mb-10 max-w-2xl mx-auto">{s.subtitulo}</p>
         <div className="flex gap-4 justify-center flex-wrap">
           <a href={s.cta.href}
-            className="bg-white font-bold px-8 py-3 rounded-full hover:bg-purple-100 transition-all duration-200"
+            className="flex items-center gap-2 bg-white font-bold px-8 py-3 rounded-full hover:bg-purple-100 transition-all duration-200"
             style={{ color: COLOR }}>
-            {s.cta.label}
+            <ChevronRightIcon size={16} />{s.cta.label}
           </a>
           <Link href="/"
             className="border-2 border-white text-white font-bold px-8 py-3 rounded-full hover:bg-white/10 transition-all duration-200">
@@ -391,7 +391,6 @@ export default function EcuadorPage() {
         </div>
       </footer>
 
-      <ChatWidget />
     </main>
   );
 }

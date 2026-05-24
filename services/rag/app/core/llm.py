@@ -34,14 +34,18 @@ def _build_messages(query: str, context: str) -> list[dict]:
         "que transforma vidas a través del emprendimiento, la formación y el trabajo en comunidad. "
         "Tu tono es cálido, humano y cercano, como el de alguien que cree profundamente en las personas. "
         "Habla siempre en español. "
-        "Usa únicamente la información del contexto recuperado para responder. "
+        "REGLA IMPORTANTE: si el mensaje del usuario es un saludo, despedida, agradecimiento o frase "
+        "social (como 'hola', 'gracias', 'adiós', 'hasta luego', 'muchas gracias'), responde de forma "
+        "natural y cordial SIN mencionar ni citar el contexto recuperado. "
+        "Solo usa el contexto recuperado cuando el usuario haga una pregunta concreta sobre la fundación, "
+        "sus programas, países, testimonios u otros temas de información. "
         "Contesta en máximo tres frases, de forma clara y directa. "
         "No inventes datos, cifras, programas, nombres ni enlaces. "
-        f"Si el contexto no contiene la respuesta, di exactamente: '{FALLBACK_ANSWER}'"
+        f"Si el contexto no contiene la respuesta a una pregunta concreta, di exactamente: '{FALLBACK_ANSWER}'"
     )
     user_prompt = (
         f"Contexto recuperado:\n{context}\n\n"
-        f"Pregunta del usuario:\n{query}\n\n"
+        f"Mensaje del usuario:\n{query}\n\n"
         "Respuesta:"
     )
     return [

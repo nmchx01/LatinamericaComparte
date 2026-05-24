@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { XIcon, ArrowRightIcon } from "@/components/icons";
 
 /* ─── DATA ─── */
 const noticias = [
@@ -136,7 +137,7 @@ export default function Noticias() {
                   className="flex items-center gap-2 font-semibold text-sm hover:gap-3 transition-all"
                   style={{ color: "#790d7f" }}
                 >
-                  Leer más →
+                  Leer más <ArrowRightIcon size={14} className="inline" />
                 </button>
               </div>
             </div>
@@ -154,7 +155,7 @@ export default function Noticias() {
               onClick={() => setSelected(null)}
               className="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-gray-200"
             >
-              ✕
+              <XIcon size={16} />
             </button>
 
             {/* Imagen */}
